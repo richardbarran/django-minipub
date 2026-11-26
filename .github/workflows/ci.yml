@@ -18,9 +18,9 @@ jobs:
       matrix:
         python: [ '3.10', '3.11', '3.12', '3.13', '3.14' ]
     steps:
-      - uses: actions/checkout@v2
-      - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v2
+      - uses: actions/checkout@v7
+      - name: Set up Python ${{ matrix.python }}
+        uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - name: Install dependencies
@@ -37,6 +37,6 @@ jobs:
           coverage run ./example_project/manage.py test example_project
       - name: Upload coverage
         if: ${{ matrix.python == 3.12 }}
-        uses: codecov/codecov-action@v1
+        uses: codecov/codecov-action@v7
         with:
           name: Python ${{ matrix.python }}
